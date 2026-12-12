@@ -5,34 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>핀긴 · links</title>
 <meta name="description" content="만들고 싶은거 아무거나 만들기 — 핀긴이 만든 것들" />
-<meta name="theme-color" content="#0a0a12" />
+<meta name="theme-color" content="#f3f6ec" />
 <meta property="og:title" content="핀긴 (@pin_gin_e)" />
 <meta property="og:description" content="만들고 싶은거 아무거나 만들기 — 핀긴이 만든 것들" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a12'/><rect x='20' y='20' width='60' height='60' fill='none' stroke='%23fcee0a' stroke-width='12'/><rect x='40' y='40' width='20' height='20' fill='%2300e5ff'/></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" />
 <style>
-  /* 네온 · 픽셀 · 사이버펑크 — 갈무리 픽셀 폰트 (SIL OFL 1.1)
-     픽셀 폰트는 원래 크기의 정수배에서만 또렷함: Galmuri11→22, Galmuri9→18, Galmuri7→14 */
+  /* 보타닉 — 히피체 (SIL OFL 1.1, 디셋) · 온글잎 박다현체 (보이저엑스, 임베딩 허용)
+     종이 질감 + 진초록 잉크 테두리 + 스티커 그림자 */
+  @font-face { font-family: "Hippie"; src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2610081905@hippie/hippie/hippie_히피체.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "ParkDaHyun"; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   :root {
-    --bg: #0a0a12; --panel: #12121e; --panel2: #181828; --line: #2b2b45;
-    --ink: #ecebff; --muted: #8b89b0; --mute: #5c5a80;
-    --yel: #fcee0a; --cyan: #00e5ff; --pink: #ff2a6d;
-    --f11: "Galmuri11", monospace; --f9: "Galmuri9", monospace; --f7: "Galmuri7", monospace;
+    --paper: #f4f0e2;
+    --card: #fffdf6;
+    --ink: #1f3a2b;
+    --ink2: #4a6150;
+    --muted: #7a8873;
+    --moss: #6f9a52;
+    --leaf: #3f7a4a;
+    --sage: #bcd4a8;
+    --butter: #f6d76b;
+    --terra: #e98a6c;
+    --display: "Hippie", "ParkDaHyun", system-ui, sans-serif;
+    --hand: "ParkDaHyun", "Hippie", system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; background: var(--bg); word-break: keep-all; }
+  html { -webkit-text-size-adjust: 100%; background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      var(--paper);
+    background-attachment: fixed; word-break: keep-all; }
   body {
-    font: 18px/1.6 var(--f9); color: var(--ink); min-height: 100dvh; overflow-x: hidden;
-    -webkit-font-smoothing: none; text-rendering: optimizeSpeed;
-    background:
-      radial-gradient(circle, rgba(140,130,255,.13) 1px, transparent 1.5px) 0 0 / 24px 24px,
-      radial-gradient(90% 50% at 85% -10%, rgba(255,42,109,.16), transparent 60%),
-      radial-gradient(70% 45% at -10% 10%, rgba(0,229,255,.10), transparent 60%),
-      var(--bg);
-    background-attachment: fixed;
+    font-family: var(--hand); color: var(--ink); min-height: 100dvh; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    
   }
-  ::selection { background: var(--yel); color: #000; }
+  ::selection { background: var(--butter); color: var(--ink); }
+  /* 배경: 옅은 색 번짐 + 잎사귀 */
+  .garden { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .garden .blob { position: absolute; border-radius: 50%; filter: blur(70px); }
+  .garden .b1 { width: 50vmax; height: 50vmax; background: var(--sage); top: -24vmax; right: -20vmax; opacity: .55; }
+  .garden .b2 { width: 40vmax; height: 40vmax; background: var(--butter); bottom: -22vmax; left: -18vmax; opacity: .3; }
+  .garden .b3 { width: 26vmax; height: 26vmax; background: var(--terra); top: 46%; right: -14vmax; opacity: .16; }
+  .leaf { position: absolute; color: var(--moss); opacity: .28; animation: sway 8s ease-in-out infinite alternate; transform-origin: bottom center; }
+  .leaf svg { display: block; width: 100%; height: 100%; }
+  .l1 { width: 130px; height: 175px; top: 3%; right: -28px; transform: rotate(-28deg); }
+  .l2 { width: 100px; height: 130px; bottom: 5%; left: -22px; transform: rotate(22deg); animation-delay: -3s; color: var(--leaf); opacity: .2; }
+  .l3 { width: 56px; height: 76px; top: 48%; left: 5%; transform: rotate(-12deg); animation-delay: -5s; opacity: .22; }
+  @keyframes sway { to { rotate: 6deg; } }
 
   main {
     width: 100%; max-width: 560px; margin: 0 auto;
@@ -40,75 +58,75 @@
   }
 
   /* 검색 + 필터 */
-  .tools { position: sticky; top: 0; z-index: 5; margin: 0 -20px 14px; padding: 14px 23px 12px;
-    transition: background .2s; }
-  .tools.stuck { background: linear-gradient(var(--bg) 78%, transparent); }
+  .tools { position: sticky; top: 0; z-index: 5; margin: 0 -20px 14px; padding: 12px 20px 10px; transition: background .2s; }
+  .tools.stuck { background: linear-gradient(var(--paper) 80%, transparent); }
   .search {
-    --b: var(--cyan);
-    width: 100%; height: 50px; padding: 0 16px 0 46px; border: 0; border-radius: 0;
-    background: var(--panel) no-repeat 16px center / 18px;
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges' fill='%2300e5ff'><path d='M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2zM6 6h1v1H6zM7 7h1v1H7zM8 8h1v1H8z'/></svg>");
-    color: #fff; font: 18px/1 var(--f9); outline: none; caret-color: var(--yel);
-    box-shadow: 0 -3px 0 0 var(--b), 0 3px 0 0 var(--b), -3px 0 0 0 var(--b), 3px 0 0 0 var(--b), 0 0 24px rgba(0,229,255,.18);
+    width: 100%; height: 52px; padding: 0 18px 0 48px; border-radius: 999px;
+    border: 1.5px solid rgba(31,58,43,.14); background: var(--card) no-repeat 18px center / 19px;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f3a2b' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>");
+    color: var(--ink); font: inherit; font-size: 19px; outline: none; box-shadow: 0 6px 18px -10px rgba(31,58,43,.35);
+    transition: box-shadow .2s, border-color .2s;
   }
-  .search::placeholder { color: var(--mute); }
-  .search:focus { --b: var(--yel); box-shadow: 0 -3px 0 0 var(--b), 0 3px 0 0 var(--b), -3px 0 0 0 var(--b), 3px 0 0 0 var(--b), 0 0 26px rgba(252,238,10,.22); }
-  .chips { display: flex; gap: 14px; margin-top: 16px; padding: 3px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .search::placeholder { color: #a9b2a2; }
+  .search:focus { border-color: var(--moss); box-shadow: 0 0 0 4px rgba(111,154,82,.18), 0 6px 18px -10px rgba(31,58,43,.35); }
+  .chips { display: flex; gap: 10px; margin-top: 12px; padding: 2px 4px 5px 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
-    --b: var(--line);
-    flex: none; padding: 6px 12px; border: 0; border-radius: 0;
-    background: var(--panel2); color: var(--muted); font: 14px/1.2 var(--f7); cursor: pointer;
-    box-shadow: 0 -3px 0 0 var(--b), 0 3px 0 0 var(--b), -3px 0 0 0 var(--b), 3px 0 0 0 var(--b), inset 0 -3px 0 0 rgba(0,0,0,.35);
+    flex: none; padding: 4px 15px; border-radius: 999px; border: 0;
+    background: var(--card); color: var(--ink2); font: inherit; font-size: 17px; cursor: pointer;
+    box-shadow: inset 0 0 0 1.5px rgba(31,58,43,.12), 0 3px 8px -6px rgba(31,58,43,.4); transition: background .15s, color .15s;
     -webkit-tap-highlight-color: transparent;
   }
-  .chip:hover { --b: var(--cyan); color: var(--cyan); }
-  .chip.on { --b: var(--yel); background: var(--yel); color: #14120a; }
+  .chip:hover { background: #f1f6ea; }
+  .chip.on { background: var(--leaf); color: #fffdf6; box-shadow: 0 4px 12px -6px rgba(63,122,74,.8); }
 
-  /* 카드: 오른쪽 위 모서리가 잘린 HUD 패널 */
-  .list { display: grid; gap: 16px; }
+  /* 카드: 테이프로 붙인 스티커 */
+  .list { display: grid; gap: 22px; padding-top: 8px; }
   .card {
-    --n: 16px;
-    position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 18px 16px 16px;
-    background: var(--panel); border-top: 2px solid var(--c);
-    clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% var(--n), 100% 100%, 0 100%);
+    position: relative; display: flex; align-items: center; gap: 16px; padding: 18px;
+    border-radius: 22px; background: color-mix(in srgb, var(--c) 14%, var(--card));
+    border: 1.5px solid rgba(31,58,43,.12); box-shadow: 0 14px 30px -20px rgba(31,58,43,.5);
     color: inherit; text-decoration: none;
-    opacity: 0; animation: boot .45s steps(6) forwards;
-    transition: background .15s;
+    transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s;
+    opacity: 0; transform: translateY(12px); animation: rise .55s cubic-bezier(.2,.8,.2,1) forwards;
   }
-  .card::before { content: ""; position: absolute; top: 0; right: 0; width: var(--n); height: var(--n);
-    background: linear-gradient(225deg, transparent 50%, var(--c) 50% calc(50% + 2px), transparent 0); }
-  .card::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); transform: scaleY(0); transform-origin: top; transition: transform .2s steps(4); }
-  .card:hover { background: var(--panel2); }
-  .card:hover::after { transform: none; }
-  .card:hover .title { color: var(--c); }
-  .card:active { transform: translateY(2px); }
-  @keyframes boot { from { opacity: 1; clip-path: polygon(0 0, 0 0, 0 0, 0 100%, 0 100%); } to { opacity: 1; } }
+  .card::before { content: ""; position: absolute; top: -13px; left: 50%; width: 92px; height: 24px; translate: -50% 0; rotate: -3deg;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 6px, transparent 6px 12px), color-mix(in srgb, var(--c) 75%, transparent);
+    clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%); }
+  .card:hover { transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 20px 36px -20px rgba(31,58,43,.55); }
+  .card:active { transform: scale(.98); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
   .icon {
-    --b: var(--c);
-    position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 64px; height: 64px; margin: 3px; font-size: 30px;
-    background: var(--panel2); overflow: hidden;
-    box-shadow: 0 -3px 0 0 var(--b), 0 3px 0 0 var(--b), -3px 0 0 0 var(--b), 3px 0 0 0 var(--b);
+    position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 68px; height: 68px; font-size: 32px;
+    border-radius: 18px; background: var(--c); overflow: hidden; rotate: -3deg; box-shadow: 0 0 0 3px var(--card), 0 6px 14px -8px rgba(31,58,43,.6);
   }
   .icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .body { position: relative; z-index: 1; flex: 1; min-width: 0; }
-  .title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 22px/1.3 var(--f11); color: #fff; transition: color .15s; }
-  .badge { font: 14px/1 var(--f7); padding: 3px 6px 2px; background: var(--yel); color: #14120a; letter-spacing: 1px; }
-  .desc { color: var(--muted); font: 14px/1.6 var(--f7); margin-top: 6px;
+  .title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--display); font-size: 25px; line-height: 1.2; }
+  .badge { font-family: var(--hand); font-size: 14px; padding: 0 9px; border-radius: 999px; background: var(--butter); rotate: 4deg; }
+  .desc { color: var(--ink2); font-size: 18px; margin-top: 3px; line-height: 1.35;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .meta { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-  .tag { font: 14px/1 var(--f7); color: var(--cyan); }
-  .arrow { position: relative; z-index: 1; flex: none; width: 18px; height: 18px; color: var(--mute); transition: transform .15s steps(2), color .15s; }
-  .card:hover .arrow { transform: translate(3px,-3px); color: var(--c); }
+  .meta { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .tag { font-size: 15px; color: var(--leaf); }
+  .arrow { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 8px;
+    border-radius: 50%; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(31,58,43,.12);
+    transition: transform .25s, background .2s, color .2s; }
+  .card:hover .arrow { transform: rotate(45deg); background: var(--leaf); color: #fffdf6; box-shadow: none; }
 
-  .empty { text-align: center; color: var(--muted); padding: 40px 0; font: 14px/1.6 var(--f7); display: none; }
-  footer { text-align: center; color: var(--mute); font: 14px/1 var(--f7); margin-top: 48px; letter-spacing: 1px; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; font-size: 20px; display: none; }
+  footer { text-align: center; color: var(--muted); font-size: 17px; margin-top: 44px; }
 
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .card { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .card { opacity: 1; transform: none; } }
   @media (min-width: 720px) { main { padding-top: 84px; } }
 </style>
 </head>
 <body>
+<div class="garden">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <span class="leaf l1"><svg viewBox="0 0 60 80" fill="currentColor"><path d="M30 78C10 60 4 34 30 2c26 32 20 58 0 76Z"/><path d="M30 78V12" stroke="#fbfcf7" stroke-width="1.6" fill="none" opacity=".7"/></svg></span>
+  <span class="leaf l2"><svg viewBox="0 0 60 80" fill="currentColor"><path d="M30 78C10 60 4 34 30 2c26 32 20 58 0 76Z"/></svg></span>
+  <span class="leaf l3"><svg viewBox="0 0 60 80" fill="currentColor"><path d="M30 78C10 60 4 34 30 2c26 32 20 58 0 76Z"/></svg></span>
+</div>
 
 <main>
 
@@ -118,7 +136,7 @@
   </div>
 
   <section class="list" id="list"></section>
-  <p class="empty" id="empty">404 :: 찾는 게 없어요</p>
+  <p class="empty" id="empty">찾는 게 없어요 🥲</p>
 
   <footer>made by 🐧 핀긴</footer>
 </main>
@@ -142,7 +160,7 @@ const LINKS = [
     desc: "제대로 된 가능! 짤 생성기.",
     icon: "🎬",
     thumb: "img/ganeung.jpg",
-    color: "#ff2a6d",
+    color: "#f6d76b",
     tags: ["밈", "web"],
     badge: "NEW",
   },
@@ -151,7 +169,7 @@ const LINKS = [
 /* ---------- 아래는 건드릴 필요 없음 ---------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s = "") => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const arrow = '<svg class="arrow" viewBox="0 0 9 9" shape-rendering="crispEdges" fill="currentColor"><path d="M3 1h5v5H7V3H6v1H5v1H4v1H3v1H2v1H1V7h1V6h1V5h1V4h1V3h1V2H3z"/></svg>';
+const arrow = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 let tag = "all";
 
 const tags = ["all", ...new Set(LINKS.flatMap((l) => l.tags || []))];
@@ -168,7 +186,7 @@ function render() {
   );
   $("#list").innerHTML = items
     .map((l, i) => `
-      <a class="card" href="${esc(l.url)}" target="_blank" rel="noopener" style="--c:${esc(l.color || "#00e5ff")};animation-delay:${i * 60}ms">
+      <a class="card" href="${esc(l.url)}" target="_blank" rel="noopener" style="--c:${esc(l.color || "#b9d2b0")};animation-delay:${i * 60}ms">
         <div class="icon${l.thumb ? " thumb" : ""}">${l.thumb ? `<img src="${esc(l.thumb)}" alt="" loading="lazy" />` : esc(l.icon || "✨")}</div>
         <div class="body">
           <div class="title">${esc(l.title)}${l.badge ? `<span class="badge">${esc(l.badge)}</span>` : ""}</div>
