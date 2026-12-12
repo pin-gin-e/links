@@ -127,7 +127,8 @@
     border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%;
     background: color-mix(in srgb, var(--c) 40%, var(--paper));
   }
-  .icon img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; border-radius: inherit; }
+  .icon.thumb { border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px color-mix(in srgb, var(--c) 60%, var(--paper)); }
+  .icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .body { position: relative; z-index: 1; flex: 1; min-width: 0; }
   .title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--display); font-size: 23px; line-height: 1.2; }
   .badge { font-family: var(--hand); font-size: 14px; padding: 1px 9px; border-radius: 999px; background: var(--butter); color: #8a6d1f; }
@@ -212,7 +213,7 @@ function render() {
   $("#list").innerHTML = items
     .map((l, i) => `
       <a class="card" href="${esc(l.url)}" target="_blank" rel="noopener" style="--c:${esc(l.color || "#b9d2b0")};animation-delay:${i * 60}ms">
-        <div class="icon">${l.thumb ? `<img src="${esc(l.thumb)}" alt="" loading="lazy" />` : esc(l.icon || "✨")}</div>
+        <div class="icon${l.thumb ? " thumb" : ""}">${l.thumb ? `<img src="${esc(l.thumb)}" alt="" loading="lazy" />` : esc(l.icon || "✨")}</div>
         <div class="body">
           <div class="title">${esc(l.title)}${l.badge ? `<span class="badge">${esc(l.badge)}</span>` : ""}</div>
           ${l.desc ? `<p class="desc">${esc(l.desc)}</p>` : ""}
