@@ -5,57 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>핀긴 · links</title>
 <meta name="description" content="만들고 싶은거 아무거나 만들기 — 핀긴이 만든 것들" />
-<meta name="theme-color" content="#07040f" />
+<meta name="theme-color" content="#0a0a12" />
 <meta property="og:title" content="핀긴 (@pin_gin_e)" />
 <meta property="og:description" content="만들고 싶은거 아무거나 만들기 — 핀긴이 만든 것들" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2307040f'/><rect x='20' y='20' width='60' height='60' fill='none' stroke='%23ff2bd6' stroke-width='12'/><rect x='40' y='40' width='20' height='20' fill='%2300f0ff'/></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a12'/><rect x='20' y='20' width='60' height='60' fill='none' stroke='%23fcee0a' stroke-width='12'/><rect x='40' y='40' width='20' height='20' fill='%2300e5ff'/></svg>" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" />
 <style>
-  /* 네온 · 픽셀 · 사이버펑크 — 갈무리 픽셀 폰트 (SIL OFL 1.1) */
+  /* 네온 · 픽셀 · 사이버펑크 — 갈무리 픽셀 폰트 (SIL OFL 1.1)
+     픽셀 폰트는 원래 크기의 정수배에서만 또렷함: Galmuri11→22, Galmuri9→18, Galmuri7→14 */
   :root {
-    --bg: #07040f;
-    --paper: #0e0a1f;
-    --ink: #e8e4ff;
-    --muted: #8a83b8;
-    --line: #2a1f4d;
-    --pink: #ff2bd6;
-    --cyan: #00f0ff;
-    --lime: #c6ff3d;
-    --yellow: #ffe14d;
-    --display: "Galmuri14", "Galmuri11", monospace;
-    --pixel: "Galmuri11", "Galmuri9", monospace;
-    --glow-p: 0 0 6px var(--pink), 0 0 18px color-mix(in srgb, var(--pink) 55%, transparent);
-    --glow-c: 0 0 6px var(--cyan), 0 0 18px color-mix(in srgb, var(--cyan) 55%, transparent);
+    --bg: #0a0a12; --panel: #12121e; --panel2: #181828; --line: #2b2b45;
+    --ink: #ecebff; --muted: #8b89b0; --mute: #5c5a80;
+    --yel: #fcee0a; --cyan: #00e5ff; --pink: #ff2a6d;
+    --f11: "Galmuri11", monospace; --f9: "Galmuri9", monospace; --f7: "Galmuri7", monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); word-break: keep-all; }
   body {
-    font-family: var(--pixel);
-    color: var(--ink);
-    min-height: 100dvh;
-    overflow-x: hidden;
-    -webkit-font-smoothing: none;
-  }
-  ::selection { background: var(--pink); color: var(--bg); }
-  /* 배경: 하늘 그라데이션 + 원근 네온 그리드 + CRT 주사선 */
-  .city { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-    background: radial-gradient(120% 60% at 50% 0%, #22093f 0%, #0b0520 55%, var(--bg) 100%); }
-  .city .sun { position: absolute; left: 50%; top: 18vh; width: 46vmin; height: 46vmin; transform: translateX(-50%); border-radius: 50%;
-    background: linear-gradient(var(--yellow), var(--pink) 70%);
-    -webkit-mask: repeating-linear-gradient(#000 0 9px, transparent 9px 13px); mask: repeating-linear-gradient(#000 0 9px, transparent 9px 13px);
-    filter: drop-shadow(0 0 30px var(--pink)); opacity: .55; }
-  .city .grid { position: absolute; left: -50%; right: -50%; bottom: -10vh; height: 60vh;
+    font: 18px/1.6 var(--f9); color: var(--ink); min-height: 100dvh; overflow-x: hidden;
+    -webkit-font-smoothing: none; text-rendering: optimizeSpeed;
     background:
-      linear-gradient(transparent 0 calc(100% - 2px), var(--pink) 0) 0 0 / 100% 48px,
-      linear-gradient(90deg, transparent 0 calc(100% - 2px), var(--pink) 0) 0 0 / 64px 100%;
-    transform: perspective(300px) rotateX(62deg); transform-origin: bottom center; opacity: .45;
-    -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%);
-    animation: drive 2.4s linear infinite; }
-  @keyframes drive { to { background-position: 0 48px, 0 0; } }
-  .city .horizon { position: absolute; left: 0; right: 0; top: calc(50vh + 0px); height: 2px; background: var(--cyan); box-shadow: var(--glow-c); opacity: .6; }
-  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
-    background: repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.25) 2px 3px); }
+      radial-gradient(circle, rgba(140,130,255,.13) 1px, transparent 1.5px) 0 0 / 24px 24px,
+      radial-gradient(90% 50% at 85% -10%, rgba(255,42,109,.16), transparent 60%),
+      radial-gradient(70% 45% at -10% 10%, rgba(0,229,255,.10), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  ::selection { background: var(--yel); color: #000; }
 
   main {
     width: 100%; max-width: 560px; margin: 0 auto;
@@ -63,79 +40,75 @@
   }
 
   /* 검색 + 필터 */
-  .tools { position: sticky; top: 0; z-index: 5; margin: 0 -20px 10px; padding: 12px 20px;
-    background: linear-gradient(var(--bg) 72%, transparent); }
+  .tools { position: sticky; top: 0; z-index: 5; margin: 0 -20px 14px; padding: 14px 23px 12px;
+    transition: background .2s; }
+  .tools.stuck { background: linear-gradient(var(--bg) 78%, transparent); }
   .search {
-    width: 100%; height: 48px; padding: 0 16px 0 44px; border-radius: 0;
-    border: 2px solid var(--cyan); background: var(--paper) no-repeat 15px center / 18px;
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2.4' stroke-linecap='square'><rect x='4' y='4' width='13' height='13'/><path d='m17 17 4 4'/></svg>");
-    color: #fff; font: inherit; font-size: 17px; outline: none; caret-color: var(--pink);
-    box-shadow: inset 0 0 12px color-mix(in srgb, var(--cyan) 25%, transparent), 0 0 10px color-mix(in srgb, var(--cyan) 35%, transparent);
-    transition: border-color .15s, box-shadow .15s;
+    --b: var(--cyan);
+    width: 100%; height: 50px; padding: 0 16px 0 46px; border: 0; border-radius: 0;
+    background: var(--panel) no-repeat 16px center / 18px;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges' fill='%2300e5ff'><path d='M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2zM6 6h1v1H6zM7 7h1v1H7zM8 8h1v1H8z'/></svg>");
+    color: #fff; font: 18px/1 var(--f9); outline: none; caret-color: var(--yel);
+    box-shadow: 0 -3px 0 0 var(--b), 0 3px 0 0 var(--b), -3px 0 0 0 var(--b), 3px 0 0 0 var(--b), 0 0 24px rgba(0,229,255,.18);
   }
-  .search::placeholder { color: #5a5388; }
-  .search:focus { border-color: var(--pink); box-shadow: inset 0 0 14px color-mix(in srgb, var(--pink) 30%, transparent), var(--glow-p); }
-  .chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .search::placeholder { color: var(--mute); }
+  .search:focus { --b: var(--yel); box-shadow: 0 -3px 0 0 var(--b), 0 3px 0 0 var(--b), -3px 0 0 0 var(--b), 3px 0 0 0 var(--b), 0 0 26px rgba(252,238,10,.22); }
+  .chips { display: flex; gap: 14px; margin-top: 16px; padding: 3px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
-    flex: none; padding: 5px 13px; border-radius: 0; border: 2px solid var(--line);
-    background: var(--paper); color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; transition: all .12s;
-    box-shadow: 3px 3px 0 #000;
+    --b: var(--line);
+    flex: none; padding: 6px 12px; border: 0; border-radius: 0;
+    background: var(--panel2); color: var(--muted); font: 14px/1.2 var(--f7); cursor: pointer;
+    box-shadow: 0 -3px 0 0 var(--b), 0 3px 0 0 var(--b), -3px 0 0 0 var(--b), 3px 0 0 0 var(--b), inset 0 -3px 0 0 rgba(0,0,0,.35);
+    -webkit-tap-highlight-color: transparent;
   }
-  .chip.on { background: var(--pink); color: #160018; border-color: var(--pink); box-shadow: 3px 3px 0 #000, var(--glow-p); }
+  .chip:hover { --b: var(--cyan); color: var(--cyan); }
+  .chip.on { --b: var(--yel); background: var(--yel); color: #14120a; }
 
-  /* 카드 */
+  /* 카드: 오른쪽 위 모서리가 잘린 HUD 패널 */
   .list { display: grid; gap: 16px; }
   .card {
-    position: relative; display: flex; align-items: center; gap: 14px; padding: 16px;
-    border-radius: 0; background: color-mix(in srgb, var(--paper) 88%, transparent);
-    border: 2px solid var(--c);
-    box-shadow: 4px 4px 0 #000, 0 0 14px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 22px color-mix(in srgb, var(--c) 12%, transparent);
-    color: inherit; text-decoration: none; overflow: hidden;
-    transition: transform .12s steps(2), box-shadow .12s;
-    opacity: 0; animation: boot .5s steps(5) forwards;
+    --n: 16px;
+    position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 18px 16px 16px;
+    background: var(--panel); border-top: 2px solid var(--c);
+    clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% var(--n), 100% 100%, 0 100%);
+    color: inherit; text-decoration: none;
+    opacity: 0; animation: boot .45s steps(6) forwards;
+    transition: background .15s;
   }
-  /* 픽셀 모서리 장식 */
-  .card::before, .card::after { content: ""; position: absolute; width: 8px; height: 8px; background: var(--c); pointer-events: none; }
-  .card::before { top: 0; left: 0; }
-  .card::after { bottom: 0; right: 0; }
-  .card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #000, 0 0 24px color-mix(in srgb, var(--c) 70%, transparent), inset 0 0 26px color-mix(in srgb, var(--c) 18%, transparent); }
-  .card:hover .title { animation: glitch .3s steps(2) 2; }
-  .card:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 #000; }
-  @keyframes boot { 0% { opacity: 0; clip-path: inset(0 100% 0 0); } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
-  @keyframes glitch { 0% { text-shadow: 2px 0 var(--pink), -2px 0 var(--cyan); transform: translateX(1px); } 100% { text-shadow: -2px 0 var(--pink), 2px 0 var(--cyan); transform: translateX(-1px); } }
+  .card::before { content: ""; position: absolute; top: 0; right: 0; width: var(--n); height: var(--n);
+    background: linear-gradient(225deg, transparent 50%, var(--c) 50% calc(50% + 2px), transparent 0); }
+  .card::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); transform: scaleY(0); transform-origin: top; transition: transform .2s steps(4); }
+  .card:hover { background: var(--panel2); }
+  .card:hover::after { transform: none; }
+  .card:hover .title { color: var(--c); }
+  .card:active { transform: translateY(2px); }
+  @keyframes boot { from { opacity: 1; clip-path: polygon(0 0, 0 0, 0 0, 0 100%, 0 100%); } to { opacity: 1; } }
   .icon {
-    position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 60px; height: 60px; font-size: 28px;
-    border-radius: 0; background: color-mix(in srgb, var(--c) 18%, var(--paper));
-    border: 2px solid var(--c);
+    --b: var(--c);
+    position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 64px; height: 64px; margin: 3px; font-size: 30px;
+    background: var(--panel2); overflow: hidden;
+    box-shadow: 0 -3px 0 0 var(--b), 0 3px 0 0 var(--b), -3px 0 0 0 var(--b), 3px 0 0 0 var(--b);
   }
-  .icon.thumb { overflow: hidden; }
-  .icon img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; filter: saturate(1.2) contrast(1.05); }
+  .icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .body { position: relative; z-index: 1; flex: 1; min-width: 0; }
-  .title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.3; color: #fff;
-    text-shadow: 0 0 8px color-mix(in srgb, var(--c) 70%, transparent); }
-  .badge { font-family: var(--pixel); font-size: 11px; padding: 1px 6px; border-radius: 0; background: var(--lime); color: #0b1400; letter-spacing: 1px;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--lime) 60%, transparent); animation: blink 1.2s steps(1) infinite; }
-  @keyframes blink { 60% { opacity: .35; } }
-  .desc { color: var(--muted); font-size: 15px; margin-top: 4px; line-height: 1.45;
+  .title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 22px/1.3 var(--f11); color: #fff; transition: color .15s; }
+  .badge { font: 14px/1 var(--f7); padding: 3px 6px 2px; background: var(--yel); color: #14120a; letter-spacing: 1px; }
+  .desc { color: var(--muted); font: 14px/1.6 var(--f7); margin-top: 6px;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .meta { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-  .tag { font-size: 12px; color: var(--cyan); padding: 0 7px; border: 1px solid color-mix(in srgb, var(--cyan) 50%, transparent);
-    background: color-mix(in srgb, var(--cyan) 8%, transparent); }
-  .arrow { position: relative; z-index: 1; flex: none; width: 20px; height: 20px; color: var(--c); transition: transform .12s steps(2); }
-  .card:hover .arrow { transform: translate(3px,-3px); }
+  .meta { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .tag { font: 14px/1 var(--f7); color: var(--cyan); }
+  .arrow { position: relative; z-index: 1; flex: none; width: 18px; height: 18px; color: var(--mute); transition: transform .15s steps(2), color .15s; }
+  .card:hover .arrow { transform: translate(3px,-3px); color: var(--c); }
 
-  .empty { text-align: center; color: var(--muted); padding: 40px 0; font-size: 16px; display: none; }
-  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 44px; letter-spacing: 1px; }
-  footer::before { content: "[ "; color: var(--pink); }
-  footer::after { content: " ]"; color: var(--pink); }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; font: 14px/1.6 var(--f7); display: none; }
+  footer { text-align: center; color: var(--mute); font: 14px/1 var(--f7); margin-top: 48px; letter-spacing: 1px; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .card { opacity: 1; } }
   @media (min-width: 720px) { main { padding-top: 84px; } }
 </style>
 </head>
 <body>
-<div class="city"><i class="sun"></i><i class="horizon"></i><i class="grid"></i></div>
 
 <main>
 
@@ -169,7 +142,7 @@ const LINKS = [
     desc: "제대로 된 가능! 짤 생성기.",
     icon: "🎬",
     thumb: "img/ganeung.jpg",
-    color: "#ff2bd6",
+    color: "#ff2a6d",
     tags: ["밈", "web"],
     badge: "NEW",
   },
@@ -178,7 +151,7 @@ const LINKS = [
 /* ---------- 아래는 건드릴 필요 없음 ---------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s = "") => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const arrow = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const arrow = '<svg class="arrow" viewBox="0 0 9 9" shape-rendering="crispEdges" fill="currentColor"><path d="M3 1h5v5H7V3H6v1H5v1H4v1H3v1H2v1H1V7h1V6h1V5h1V4h1V3h1V2H3z"/></svg>';
 let tag = "all";
 
 const tags = ["all", ...new Set(LINKS.flatMap((l) => l.tags || []))];
@@ -195,7 +168,7 @@ function render() {
   );
   $("#list").innerHTML = items
     .map((l, i) => `
-      <a class="card" href="${esc(l.url)}" target="_blank" rel="noopener" style="--c:${esc(l.color || "#00f0ff")};animation-delay:${i * 60}ms">
+      <a class="card" href="${esc(l.url)}" target="_blank" rel="noopener" style="--c:${esc(l.color || "#00e5ff")};animation-delay:${i * 60}ms">
         <div class="icon${l.thumb ? " thumb" : ""}">${l.thumb ? `<img src="${esc(l.thumb)}" alt="" loading="lazy" />` : esc(l.icon || "✨")}</div>
         <div class="body">
           <div class="title">${esc(l.title)}${l.badge ? `<span class="badge">${esc(l.badge)}</span>` : ""}</div>
@@ -223,6 +196,7 @@ $("#list").addEventListener("pointermove", (e) => {
   c.style.setProperty("--x", e.clientX - r.left + "px");
   c.style.setProperty("--y", e.clientY - r.top + "px");
 });
+addEventListener("scroll", () => $(".tools").classList.toggle("stuck", scrollY > 30), { passive: true });
 render();
 </script>
 </body>
